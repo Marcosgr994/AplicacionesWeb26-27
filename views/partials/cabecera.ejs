@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/datos.js" defer></script>
     <script src="/js/comun.js" defer></script>
+    <script src="/js/sesion.js" defer></script>
     <% (locals.scripts || []).forEach(function (archivo) { %>
     <script src="/js/<%= archivo %>" defer></script>
     <% }); %>
@@ -16,21 +17,34 @@
         <div class="logo">
             Gestión Formativa
         </div>
-        <nav>
+        <nav aria-label="Principal">
             <ul class="menu-principal">
-                <% [
-                    ["inicio", "/", "Inicio"],
-                    ["cursos", "/cursos", "Cursos"],
-                    ["docentes", "/docentes", "Docentes"],
-                    ["aulas", "/aulas", "Aulas"],
-                    ["matriculas", "/matriculas", "Mis matrículas"],
-                    ["perfil", "/perfil", "Perfil"],
-                    ["accesibilidad", "/accesibilidad", "Accesibilidad"]
-                ].forEach(function (enlace) { %>
+                <%
+                    var enlaces = [
+                        ["inicio", "/", "Inicio"],
+                        ["cursos", "/cursos", "Cursos"],
+                        ["docentes", "/docentes", "Docentes"],
+                        ["aulas", "/aulas", "Aulas"]
+                    ];
+                    if (usuario && usuario.rol === "alumno") enlaces.push(["matriculas", "/matriculas", "Mis matrículas"]);
+                    if (usuario && usuario.rol === "admin") enlaces.push(["admin", "/admin", "Administración"]);
+                    if (usuario) enlaces.push(["perfil", "/perfil", "Perfil"]);
+                    enlaces.push(["accesibilidad", "/accesibilidad", "Accesibilidad"]);
+                    if (!usuario) {
+                        enlaces.push(["login", "/login", "Iniciar sesión"]);
+                        enlaces.push(["registro", "/registro", "Registrarse"]);
+                    }
+                    enlaces.forEach(function (enlace) { %>
                 <li>
                     <a href="<%= enlace[1] %>"<%- pagina === enlace[0] ? ' aria-current="page"' : '' %>><%= enlace[2] %></a>
                 </li>
                 <% }); %>
+                <% if (usuario) { %>
+                <li class="menu-sesion">
+                    <span class="menu-usuario"><%= usuario.nombre %></span>
+                    <button type="button" class="boton-enlace" data-accion="cerrar-sesion">Cerrar sesión</button>
+                </li>
+                <% } %>
             </ul>
         </nav>
     </header>

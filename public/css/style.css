@@ -434,3 +434,107 @@ progress {
         min-width: 7.5rem;
     }
 }
+
+/*Sesión y menú*/
+.menu-sesion {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: auto;
+}
+
+.menu-usuario {
+    color: var(--color-texto-nav);
+    font-size: 0.9rem;
+}
+
+.boton-enlace {
+    background: none;
+    border: 1px solid var(--color-texto-nav);
+    border-radius: 6px;
+    color: var(--color-texto-nav);
+    padding: 0.35rem 0.7rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.boton-enlace:hover,
+.boton-enlace:focus-visible {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/*Formularios*/
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 460px;
+    background-color: #fff;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.formulario .campo {
+    flex: 0 0 auto;
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="password"],
+.campo input[type="date"],
+.campo input[type="number"],
+.campo textarea {
+    padding: 0.55rem;
+    border: 1px solid #8a949e;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #fff;
+    width: 100%;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.campo [aria-invalid="true"] {
+    border-color: var(--color-error);
+    outline: 1px solid var(--color-error);
+}
+
+.error-campo {
+    color: var(--color-error);
+    font-size: 0.85rem;
+}
+
+.formulario-ayuda {
+    font-size: 0.88rem;
+    color: #4a5560;
+}
+
+.formulario-dialogo {
+    max-width: none;
+    border: none;
+    padding: 0;
+}
+
+.modal-ancho {
+    width: min(94vw, 560px);
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.acciones-fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.aviso[hidden],
+.error-campo[hidden] {
+    display: none;
+}
+
+.aviso-cerrar {
+    color: inherit;
+}
