@@ -8,9 +8,15 @@ import { responderError } from "../utils/errores.js";
 
 const CARPETA_CURSOS = join(fileURLToPath(new URL("..", import.meta.url)), "public", "img", "cursos");
 
+function datosSesion(req) {
+    const usuario = req.session && req.session.usuario;
+    return { autenticado: Boolean(usuario), admin: Boolean(usuario) && usuario.rol === "admin" };
+}
+
 export async function listarDocentes(req, res) {
     try {
-        res.json(await obtenerDocentes());
+        const { autenticado, admin } = datosSesion(req);
+        res.json(await obtenerDocentes({ incluirContacto: autenticado, incluirInactivos: admin }));
     } catch (error) {
         responderError(res, error, "No se pudieron obtener los docentes");
     }
@@ -18,7 +24,7 @@ export async function listarDocentes(req, res) {
 
 export async function listarAulas(req, res) {
     try {
-        res.json(await obtenerAulas());
+        res.json(await obtenerAulas({ incluirInactivas: datosSesion(req).admin }));
     } catch (error) {
         responderError(res, error, "No se pudieron obtener las aulas");
     }

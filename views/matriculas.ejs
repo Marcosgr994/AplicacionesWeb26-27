@@ -1,16 +1,11 @@
 <%- include('partials/cabecera') %>
 
-<main>
-    <!-- Miga de pan -->
-     <nav class="miga-pan">
-        <a href="/">
-            Inicio
-        </a>
+<main id="contenido">
+    <nav class="miga-pan" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
         &gt;
-        <span>
-            Matrículas
-        </span>
-     </nav>
+        <span>Mis matrículas</span>
+    </nav>
 
     <h1>
         Mis matrículas
@@ -27,7 +22,7 @@
             Histórico (<span id="cuenta-historico">0</span>)
         </button>
     </div>
-    <div id="zona-tabla" aria-live="polite"></div>
+    <div id="zona-tabla" aria-live="polite" aria-busy="true"></div>
 </main>
 
 <%- include('partials/pie') %>

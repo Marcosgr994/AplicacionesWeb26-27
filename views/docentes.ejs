@@ -1,24 +1,19 @@
 <%- include('partials/cabecera') %>
 
-<main>
-    <!-- Miga de pan -->
-     <nav class="miga-pan">
-        <a href="/">
-            Inicio
-        </a>
+<main id="contenido">
+    <nav class="miga-pan" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
         &gt;
-        <span>
-            Docentes
-        </span>
-     </nav>
+        <span>Docentes</span>
+    </nav>
 
     <h1>
         Docentes
     </h1>
     <p>
-        Profesorado del centro y cursos que imparte actualmente.
+        Profesorado del centro y cursos que imparte.
     </p>
-    <div id="zona-docentes"></div>
+    <div id="zona-docentes" class="rejilla-cursos" aria-busy="true"></div>
 </main>
 
 <%- include('partials/pie') %>

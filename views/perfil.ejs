@@ -1,23 +1,23 @@
 <%- include('partials/cabecera') %>
 
-<main>
-    <!-- Miga de pan -->
-     <nav class="miga-pan">
-        <a href="/">
-            Inicio
-        </a>
+<main id="contenido">
+    <nav class="miga-pan" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
         &gt;
-        <span>
-            Perfil
-        </span>
-     </nav>
+        <span>Perfil</span>
+    </nav>
 
-    <h1>
-        Mi Perfil
-    </h1>
-    <p>
-        Aquí se mostrarán tus datos personales y podrás modificarlos.  
-    </p>
+    <h1>Mi perfil</h1>
+    <p>Datos de tu cuenta.</p>
+
+    <dl class="datos datos-perfil">
+        <dt>Nombre</dt>
+        <dd><%= usuario.nombre %></dd>
+        <dt>Correo electrónico</dt>
+        <dd><%= usuario.email %></dd>
+        <dt>Perfil</dt>
+        <dd><%= usuario.rol === "admin" ? "Administrador" : "Alumno" %></dd>
+    </dl>
 </main>
 
 <%- include('partials/pie') %>

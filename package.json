@@ -5,17 +5,25 @@
   "main": "app.js",
   "type": "module",
   "scripts": {
-    "start": "node --env-file=.env app.js",
-    "dev": "node --env-file=.env --watch app.js"
+    "start": "node app.js",
+    "dev": "nodemon app.js"
   },
   "engines": {
     "node": ">=20.10"
   },
   "dependencies": {
+    "dotenv": "^17.2.3",
     "ejs": "^3.1.10",
-    "express": "^4.19.2",
-    "express-session": "^1.18.0",
-    "mariadb": "^3.3.0"
+    "express": "^5.2.1",
+    "express-rate-limit": "^5.5.1",
+    "express-session": "^1.18.2",
+    "express-validator": "^7.3.1",
+    "helmet": "^6.0.1",
+    "mariadb": "^3.3.0",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
   },
   "keywords": [],
   "author": "Marcos Gago Rivas, Andrea Díaz Soler",

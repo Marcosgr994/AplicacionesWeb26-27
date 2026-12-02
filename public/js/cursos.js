@@ -1,5 +1,6 @@
 const filtros = { texto: "", idDocente: "", soloConPlazas: false, orden: "nombre" };
 let cursos = [];
+let matriculas = new Map();
 
 const ORDENACIONES = {
     nombre: (a, b) => a.nombre.localeCompare(b.nombre, "es"),
@@ -30,26 +31,11 @@ function cursosVisibles() {
         .sort(ORDENACIONES[filtros.orden]);
 }
 
-function rutaImagen(ruta) {
-    if (!ruta) return null;
-    return ruta.startsWith("/") ? ruta : "/" + ruta;
-}
-
-function crearImagen(curso) {
-    const ruta = rutaImagen(curso.imagen);
-    if (!ruta) return null;
-    const imagen = el("img", { className: "tarjeta-imagen", src: ruta, alt: "", loading: "lazy" });
-    imagen.addEventListener("error", () => imagen.remove());
-    return imagen;
-}
-
 function crearTarjeta(curso) {
     const libres = curso.plazas_libres;
-    const claseInsignia = libres === 0 ? "insignia-error" : libres <= 3 ? "insignia-aviso" : "insignia-ok";
-    const textoPlazas = libres === 0 ? "Completo" : libres + (libres === 1 ? " plaza libre" : " plazas libres");
 
     return el("article", { className: "tarjeta", "aria-labelledby": "curso-" + curso.id_curso },
-        crearImagen(curso),
+        crearImagenCurso(curso, "tarjeta-imagen"),
         el("div", { className: "tarjeta-cuerpo" },
             el("h2", { id: "curso-" + curso.id_curso, textContent: curso.nombre }),
             el("p", { className: "tarjeta-descripcion", textContent: curso.descripcion || "Sin descripción" }),
@@ -59,12 +45,16 @@ function crearTarjeta(curso) {
                 el("dt", { textContent: "Fechas" }), el("dd", { textContent: formatearFecha(curso.fecha_inicio) + " – " + formatearFecha(curso.fecha_fin) }),
                 el("dt", { textContent: "Horario" }), el("dd", { textContent: curso.horario || "Por determinar" })
             ),
-            el("p", {}, el("span", { className: "insignia " + claseInsignia, textContent: textoPlazas })),
+            el("p", {}, el("span", { className: "insignia " + claseInsigniaPlazas(libres), textContent: textoPlazas(libres) })),
             el("progress", {
                 max: curso.plazas,
                 value: curso.matriculados,
                 "aria-label": "Plazas ocupadas de " + curso.plazas
             })
+        ),
+        el("div", { className: "tarjeta-pie" },
+            el("a", { className: "boton boton-secundario", href: "/cursos/" + curso.id_curso, textContent: "Ver detalle" }),
+            crearAccionMatricula(curso, matriculas, refrescar)
         )
     );
 }
@@ -99,11 +89,21 @@ function pintarError() {
     );
 }
 
+async function refrescar() {
+    try {
+        [cursos, matriculas] = await Promise.all([pedirCursos(), cargarMisMatriculas()]);
+        pintar();
+    } catch (error) {
+        console.error("Error al actualizar los cursos:", error);
+        pintarError();
+    }
+}
+
 async function cargarCursos() {
     listado.setAttribute("aria-busy", "true");
     listado.replaceChildren(el("p", { className: "vacio", textContent: "Cargando cursos…" }));
     try {
-        cursos = await pedirCursos();
+        [cursos, matriculas] = await Promise.all([pedirCursos(), cargarMisMatriculas()]);
         rellenarDocentes();
         pintar();
     } catch (error) {

@@ -538,3 +538,126 @@ progress {
 .aviso-cerrar {
     color: inherit;
 }
+
+/*Accesibilidad*/
+.enlace-salto {
+    position: absolute;
+    left: 0.5rem;
+    top: -4rem;
+    background-color: #fff;
+    color: var(--color-primario-oscuro);
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    z-index: 20;
+    font-weight: 600;
+}
+
+.enlace-salto:focus {
+    top: 0.5rem;
+}
+
+.lista-simple {
+    margin-left: 1.25rem;
+    line-height: 1.7;
+}
+
+/*Detalle de curso*/
+.detalle-curso {
+    background-color: #fff;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid;
+    gap: 0;
+}
+
+.detalle-imagen {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+}
+
+.detalle-cuerpo {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.detalle-cuerpo h1 {
+    margin-bottom: 0;
+}
+
+.tarjeta-pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 1.1rem 1.1rem;
+}
+
+.detalle-cuerpo .tarjeta-pie {
+    padding: 0;
+}
+
+/*Docentes y aulas*/
+.cabecera-docente {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.8rem;
+}
+
+.cabecera-docente h2 {
+    margin-bottom: 0.1rem;
+}
+
+.foto-docente {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 64px;
+    background-color: #eef1f4;
+}
+
+.foto-marcador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--color-cabecera);
+    border: 1px solid var(--color-borde);
+}
+
+.especialidad {
+    color: #4a5560;
+    font-size: 0.92rem;
+}
+
+.tarjeta-docente h3 {
+    font-size: 0.95rem;
+    margin: 0.8rem 0 0.3rem;
+}
+
+.lista-cursos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.92rem;
+}
+
+.datos-perfil {
+    background-color: #fff;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 1rem;
+    max-width: 520px;
+}
+
+.tarjeta-pie .boton {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.9rem;
+}

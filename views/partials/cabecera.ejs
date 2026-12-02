@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plataforma de Formación - <%= titulo %></title>
+    <% var usuario = locals.usuario || null; %>
+    <title>Plataforma de Formación - <%= locals.titulo || "Error" %></title>
     <link rel="stylesheet" href="/css/style.css">
-    <script src="/js/datos.js" defer></script>
     <script src="/js/comun.js" defer></script>
     <script src="/js/sesion.js" defer></script>
     <% (locals.scripts || []).forEach(function (archivo) { %>
     <script src="/js/<%= archivo %>" defer></script>
     <% }); %>
 </head>
-<body>
+<body data-rol="<%= usuario ? usuario.rol : '' %>">
+    <a class="enlace-salto" href="#contenido">Saltar al contenido</a>
     <header>
         <div class="logo">
             Gestión Formativa
@@ -36,7 +37,7 @@
                     }
                     enlaces.forEach(function (enlace) { %>
                 <li>
-                    <a href="<%= enlace[1] %>"<%- pagina === enlace[0] ? ' aria-current="page"' : '' %>><%= enlace[2] %></a>
+                    <a href="<%= enlace[1] %>"<%- locals.pagina === enlace[0] ? ' aria-current="page"' : '' %>><%= enlace[2] %></a>
                 </li>
                 <% }); %>
                 <% if (usuario) { %>

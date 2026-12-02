@@ -1,23 +1,22 @@
 <%- include('partials/cabecera') %>
 
-<main>
-    <!-- Miga de pan -->
-     <nav class="miga-pan">
-        <a href="/">
-            Inicio
-        </a>
+<main id="contenido">
+    <nav class="miga-pan" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
         &gt;
-        <span>
-            Accesibilidad
-        </span>
-     </nav>
+        <span>Accesibilidad</span>
+    </nav>
 
-    <h1>
-        Configuración de Accesibilidad
-    </h1>
-    <p>
-        Aquí se mostrarán las opciones para ajustar el contraste, tamaño de letra y otros ajustes de accesibilidad.
-    </p>
+    <h1>Accesibilidad</h1>
+    <p>Medidas básicas de accesibilidad aplicadas en esta aplicación:</p>
+    <ul class="lista-simple">
+        <li>Estructura con HTML semántico: cabecera, navegación, contenido principal y pie.</li>
+        <li>Enlace «Saltar al contenido» al comienzo de cada página.</li>
+        <li>Todas las funciones se pueden utilizar con el teclado y el foco es siempre visible.</li>
+        <li>Etiquetas asociadas a cada campo de formulario y mensajes de error junto al campo.</li>
+        <li>Textos alternativos en las imágenes de cursos y docentes.</li>
+        <li>Colores con contraste suficiente y diseño adaptable a móviles, tabletas y ordenadores.</li>
+    </ul>
 </main>
 
 <%- include('partials/pie') %>

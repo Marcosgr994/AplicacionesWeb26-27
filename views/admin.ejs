@@ -1,6 +1,6 @@
 <%- include('partials/cabecera') %>
 
-<main>
+<main id="contenido">
     <nav class="miga-pan" aria-label="Ruta de navegación">
         <a href="/">Inicio</a>
         &gt;
@@ -16,6 +16,23 @@
                 <h2>Cursos</h2>
                 <p class="tarjeta-descripcion">Crea, modifica y elimina los cursos del centro.</p>
                 <a class="boton boton-primario" href="/admin/cursos">Gestionar cursos</a>
+            </div>
+        </article>
+        <article class="tarjeta">
+            <div class="tarjeta-cuerpo">
+                <h2>Matrículas</h2>
+                <p class="tarjeta-descripcion">Consulta las matrículas del centro y cancela las que correspondan.</p>
+                <a class="boton boton-primario" href="/admin/matriculas">Gestionar matrículas</a>
+            </div>
+        </article>
+        <article class="tarjeta">
+            <div class="tarjeta-cuerpo">
+                <h2>Docentes y aulas</h2>
+                <p class="tarjeta-descripcion">Consulta la información de docentes y aulas almacenada en el centro.</p>
+                <p class="acciones-fila">
+                    <a class="boton boton-primario" href="/docentes">Docentes</a>
+                    <a class="boton boton-primario" href="/aulas">Aulas</a>
+                </p>
             </div>
         </article>
         <article class="tarjeta">

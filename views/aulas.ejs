@@ -1,16 +1,11 @@
 <%- include('partials/cabecera') %>
 
-<main>
-    <!-- Miga de pan -->
-     <nav class="miga-pan">
-        <a href="/">
-            Inicio
-        </a>
+<main id="contenido">
+    <nav class="miga-pan" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
         &gt;
-        <span>
-            Aulas
-        </span>
-     </nav>
+        <span>Aulas</span>
+    </nav>
 
     <h1>
         Aulas
@@ -18,7 +13,7 @@
     <p>
         Espacios del centro, su equipamiento y los cursos que se imparten en ellos.
     </p>
-    <div id="zona-aulas"></div>
+    <div id="zona-aulas" aria-busy="true"></div>
 </main>
 
 <%- include('partials/pie') %>

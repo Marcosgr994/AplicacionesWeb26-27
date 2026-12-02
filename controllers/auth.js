@@ -1,16 +1,13 @@
 import { promisify } from "node:util";
+import { matchedData } from "express-validator";
 import { actualizarClave, buscarPorEmail, crearAlumno } from "../models/usuarios.js";
 import { HASH_SIN_USUARIO, estaCifrada, generarHash, verificarClave } from "../utils/seguridad.js";
-import { validarLogin, validarRegistro } from "../utils/validaciones.js";
 
 export const NOMBRE_COOKIE = "aw.sid";
 const MENSAJE_CREDENCIALES = "Correo o contraseña incorrectos";
 
 export async function registro(req, res) {
-    const { datos, errores } = validarRegistro(req.body || {});
-    if (Object.keys(errores).length > 0) {
-        return res.status(400).json({ error: "Revisa los datos del formulario", errores });
-    }
+    const datos = matchedData(req, { locations: ["body"] });
     try {
         if (await buscarPorEmail(datos.email)) {
             return res.status(409).json({
@@ -34,10 +31,7 @@ export async function registro(req, res) {
 }
 
 export async function login(req, res) {
-    const { datos, errores } = validarLogin(req.body || {});
-    if (Object.keys(errores).length > 0) {
-        return res.status(400).json({ error: "Revisa los datos del formulario", errores });
-    }
+    const datos = matchedData(req, { locations: ["body"] });
     try {
         const usuario = await buscarPorEmail(datos.email);
         const correcta = await verificarClave(datos.password, usuario ? usuario.password : HASH_SIN_USUARIO);

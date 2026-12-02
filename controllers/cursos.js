@@ -1,24 +1,29 @@
+import { matchedData } from "express-validator";
 import { actualizarCurso, crearCurso, eliminarCurso, obtenerCurso, obtenerCursos } from "../models/cursos.js";
 import { ErrorNegocio, responderError } from "../utils/errores.js";
-import { esEnteroPositivo, validarCurso } from "../utils/validaciones.js";
 
 function esAdmin(req) {
     return Boolean(req.session && req.session.usuario && req.session.usuario.rol === "admin");
 }
 
 function leerId(req) {
-    if (!esEnteroPositivo(req.params.id)) {
-        throw new ErrorNegocio(400, "El identificador del curso no es válido");
-    }
-    return Number(req.params.id);
+    return matchedData(req, { locations: ["params"] }).id;
 }
 
 function leerDatos(req) {
-    const { datos, errores } = validarCurso(req.body || {});
-    if (Object.keys(errores).length > 0) {
-        throw new ErrorNegocio(400, "Revisa los datos del formulario", errores);
-    }
-    return datos;
+    const datos = matchedData(req, { locations: ["body"], includeOptionals: true });
+    return {
+        nombre: datos.nombre,
+        descripcion: datos.descripcion || null,
+        id_docente: datos.id_docente,
+        id_aula: datos.id_aula,
+        fecha_inicio: datos.fecha_inicio,
+        fecha_fin: datos.fecha_fin,
+        horario: datos.horario || null,
+        plazas: datos.plazas,
+        imagen: datos.imagen || null,
+        estado: datos.estado || "activo"
+    };
 }
 
 export async function listar(req, res) {

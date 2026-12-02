@@ -1,5 +1,6 @@
 import pool from "../config/db.js";
 import { ErrorNegocio } from "../utils/errores.js";
+import { enTransaccion } from "./transacciones.js";
 
 const SQL_CURSOS = `
     SELECT c.id_curso, c.id_docente, c.id_aula, c.nombre, c.descripcion,
@@ -63,25 +64,6 @@ async function comprobarRelaciones(conexion, datos, actual) {
 
     if (Object.keys(errores).length > 0) {
         throw new ErrorNegocio(400, "Datos no válidos", errores);
-    }
-}
-
-async function enTransaccion(trabajo) {
-    const conexion = await pool.getConnection();
-    try {
-        await conexion.beginTransaction();
-        const resultado = await trabajo(conexion);
-        await conexion.commit();
-        return resultado;
-    } catch (error) {
-        try {
-            await conexion.rollback();
-        } catch (errorRollback) {
-            console.error("Error al deshacer la transacción:", errorRollback.message);
-        }
-        throw error;
-    } finally {
-        conexion.release();
     }
 }
 

@@ -1,12 +1,22 @@
 <%- include('partials/cabecera') %>
 
-<main>
-    <h1>
-        Te damos la bienvenida al Centro de Formación
-    </h1>
+<main id="contenido">
+    <h1>Te damos la bienvenida al Centro de Formación</h1>
     <p>
-        Selecciona una opción en el menú superior para comenzar a explorar la oferta formativa. 
+        Consulta la oferta formativa, conoce a nuestro profesorado y matricúlate en los cursos que te interesen.
     </p>
+
+    <div class="acciones-fila">
+        <a class="boton boton-primario" href="/cursos">Ver cursos</a>
+        <% if (!usuario) { %>
+        <a class="boton boton-secundario" href="/registro">Crear cuenta</a>
+        <a class="boton boton-secundario" href="/login">Iniciar sesión</a>
+        <% } else if (usuario.rol === "alumno") { %>
+        <a class="boton boton-secundario" href="/matriculas">Mis matrículas</a>
+        <% } else { %>
+        <a class="boton boton-secundario" href="/admin">Panel de administración</a>
+        <% } %>
+    </div>
 </main>
 
 <%- include('partials/pie') %>

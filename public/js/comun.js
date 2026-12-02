@@ -1,6 +1,3 @@
-const CLAVE_MATRICULAS = "aw_matriculas";
-let matriculas = null;
-
 function el(etiqueta, propiedades = {}, ...hijos) {
     const nodo = document.createElement(etiqueta);
     for (const [clave, valor] of Object.entries(propiedades)) {
@@ -22,121 +19,9 @@ function normalizar(texto) {
 }
 
 function formatearFecha(iso) {
-    const fecha = new Date(iso.length === 10 ? iso + "T00:00:00" : iso);
+    const limpia = iso.replace(" ", "T");
+    const fecha = new Date(limpia.length === 10 ? limpia + "T00:00:00" : limpia);
     return fecha.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
-}
-
-function nombreDocente(id) {
-    const docente = DOCENTES.find(d => d.id === id);
-    return docente ? docente.nombre + " " + docente.apellidos : "Sin asignar";
-}
-
-function nombreAula(id) {
-    const aula = AULAS.find(a => a.id === id);
-    return aula ? aula.nombre : "Sin asignar";
-}
-
-function sembrarMatriculas() {
-    const lista = [];
-    let id = 1;
-    for (const curso of CURSOS) {
-        const ocupadas = OCUPACION_INICIAL[curso.id] || 0;
-        for (let i = 0; i < ocupadas; i++) {
-            lista.push({
-                id: id++,
-                idUsuario: 100 + i,
-                idCurso: curso.id,
-                fechaMatricula: "2026-11-02T10:00:00",
-                estado: "activa"
-            });
-        }
-    }
-    return lista;
-}
-
-function obtenerMatriculas() {
-    if (matriculas) return matriculas;
-    try {
-        const guardado = localStorage.getItem(CLAVE_MATRICULAS);
-        if (guardado) {
-            matriculas = JSON.parse(guardado);
-            return matriculas;
-        }
-    } catch (error) {
-        matriculas = null;
-    }
-    matriculas = sembrarMatriculas();
-    guardarMatriculas();
-    return matriculas;
-}
-
-function guardarMatriculas() {
-    try {
-        localStorage.setItem(CLAVE_MATRICULAS, JSON.stringify(matriculas));
-    } catch (error) {
-        return;
-    }
-}
-
-function restablecerDatos() {
-    matriculas = sembrarMatriculas();
-    guardarMatriculas();
-}
-
-function plazasOcupadas(idCurso) {
-    return obtenerMatriculas().filter(m => m.idCurso === idCurso && m.estado === "activa").length;
-}
-
-function plazasLibres(curso) {
-    return curso.plazas - plazasOcupadas(curso.id);
-}
-
-function matriculaActivaDelUsuario(idCurso) {
-    return obtenerMatriculas().find(m =>
-        m.idUsuario === USUARIO_ACTUAL.id && m.idCurso === idCurso && m.estado === "activa"
-    );
-}
-
-function matricular(idCurso) {
-    const curso = CURSOS.find(c => c.id === idCurso);
-    if (!curso) {
-        return { ok: false, mensaje: "El curso solicitado no existe." };
-    }
-    if (curso.estado !== "activo") {
-        return { ok: false, mensaje: "El curso «" + curso.nombre + "» no está activo." };
-    }
-    if (matriculaActivaDelUsuario(idCurso)) {
-        return { ok: false, mensaje: "Ya estás matriculado en «" + curso.nombre + "»." };
-    }
-    if (plazasLibres(curso) <= 0) {
-        return { ok: false, mensaje: "No quedan plazas disponibles en «" + curso.nombre + "»." };
-    }
-    const lista = obtenerMatriculas();
-    const nuevoId = lista.reduce((max, m) => Math.max(max, m.id), 0) + 1;
-    lista.push({
-        id: nuevoId,
-        idUsuario: USUARIO_ACTUAL.id,
-        idCurso: idCurso,
-        fechaMatricula: new Date().toISOString(),
-        estado: "activa"
-    });
-    guardarMatriculas();
-    return { ok: true, mensaje: "Te has matriculado correctamente en «" + curso.nombre + "»." };
-}
-
-function cancelarMatricula(idMatricula) {
-    const matricula = obtenerMatriculas().find(m => m.id === idMatricula && m.idUsuario === USUARIO_ACTUAL.id);
-    if (!matricula) {
-        return { ok: false, mensaje: "No se ha encontrado la matrícula." };
-    }
-    if (matricula.estado !== "activa") {
-        return { ok: false, mensaje: "Esa matrícula ya estaba cancelada." };
-    }
-    matricula.estado = "cancelada";
-    matricula.fechaCancelacion = new Date().toISOString();
-    guardarMatriculas();
-    const curso = CURSOS.find(c => c.id === matricula.idCurso);
-    return { ok: true, mensaje: "Has cancelado tu matrícula en «" + curso.nombre + "». Queda registrada en tu histórico." };
 }
 
 function mostrarAviso(tipo, texto) {
@@ -188,4 +73,21 @@ function crearTabla(titulo, columnas, filas) {
             el("tbody", {}, cuerpo)
         )
     );
+}
+
+function textoPlazas(libres) {
+    if (libres === 0) return "Completo";
+    return libres + (libres === 1 ? " plaza libre" : " plazas libres");
+}
+
+function claseInsigniaPlazas(libres) {
+    return libres === 0 ? "insignia-error" : libres <= 3 ? "insignia-aviso" : "insignia-ok";
+}
+
+function crearImagenCurso(curso, clase) {
+    if (!curso.imagen) return null;
+    const ruta = curso.imagen.startsWith("/") ? curso.imagen : "/" + curso.imagen;
+    const imagen = el("img", { className: clase, src: ruta, alt: "Imagen del curso " + curso.nombre, loading: "lazy" });
+    imagen.addEventListener("error", () => imagen.remove());
+    return imagen;
 }
