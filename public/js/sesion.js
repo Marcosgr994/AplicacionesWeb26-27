@@ -32,3 +32,16 @@ document.addEventListener("click", async evento => {
         window.location.href = "/";
     }
 });
+
+document.addEventListener("click", evento => {
+    const boton = evento.target.closest(".menu-boton");
+    const cabecera = document.querySelector("header");
+    if (boton) {
+        const abierto = cabecera.dataset.abierto !== "true";
+        cabecera.dataset.abierto = String(abierto);
+        boton.setAttribute("aria-expanded", String(abierto));
+    } else if (cabecera && cabecera.dataset.abierto === "true" && !evento.target.closest("nav")) {
+        cabecera.dataset.abierto = "false";
+        cabecera.querySelector(".menu-boton").setAttribute("aria-expanded", "false");
+    }
+});

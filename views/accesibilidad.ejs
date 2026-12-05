@@ -8,6 +8,44 @@
     </nav>
 
     <h1>Accesibilidad</h1>
+    <h2 class="titulo-seccion">Personaliza la aplicación</h2>
+    <p>Los cambios se aplican al instante y se guardan en este navegador para tus próximas visitas.</p>
+
+    <form id="form-preferencias" class="formulario formulario-preferencias" aria-describedby="estado-preferencias">
+        <fieldset class="grupo-opciones">
+            <legend>Tema de color</legend>
+            <p class="formulario-ayuda">Elige un aspecto claro u oscuro, o el que use tu dispositivo.</p>
+            <div class="opciones">
+                <label class="opcion"><input type="radio" name="tema" value="sistema"><span>Según el dispositivo</span></label>
+                <label class="opcion"><input type="radio" name="tema" value="claro"><span>Claro</span></label>
+                <label class="opcion"><input type="radio" name="tema" value="oscuro"><span>Oscuro</span></label>
+            </div>
+        </fieldset>
+        <fieldset class="grupo-opciones">
+            <legend>Tamaño del texto</legend>
+            <p class="formulario-ayuda">Amplía o reduce todo el texto y los espacios de la aplicación.</p>
+            <div class="opciones">
+                <label class="opcion"><input type="radio" name="fuente" value="pequena"><span>Pequeño</span></label>
+                <label class="opcion"><input type="radio" name="fuente" value="normal"><span>Normal</span></label>
+                <label class="opcion"><input type="radio" name="fuente" value="grande"><span>Grande</span></label>
+                <label class="opcion"><input type="radio" name="fuente" value="muy-grande"><span>Muy grande</span></label>
+            </div>
+        </fieldset>
+        <fieldset class="grupo-opciones">
+            <legend>Contraste</legend>
+            <p class="formulario-ayuda">El alto contraste usa colores más marcados, bordes gruesos y enlaces subrayados.</p>
+            <div class="opciones">
+                <label class="opcion"><input type="radio" name="contraste" value="normal"><span>Normal</span></label>
+                <label class="opcion"><input type="radio" name="contraste" value="alto"><span>Alto</span></label>
+            </div>
+        </fieldset>
+        <div class="acciones-fila">
+            <button type="reset" class="boton boton-secundario">Restablecer preferencias</button>
+            <p id="estado-preferencias" class="formulario-ayuda" role="status" aria-live="polite"></p>
+        </div>
+    </form>
+
+    <h2 class="titulo-seccion">Medidas de accesibilidad</h2>
     <p>Medidas básicas de accesibilidad aplicadas en esta aplicación:</p>
     <ul class="lista-simple">
         <li>Estructura con HTML semántico: cabecera, navegación, contenido principal y pie.</li>

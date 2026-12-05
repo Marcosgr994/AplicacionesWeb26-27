@@ -1,22 +1,44 @@
 <%- include('partials/cabecera') %>
 
-<main id="contenido">
-    <h1>Te damos la bienvenida al Centro de Formación</h1>
-    <p>
-        Consulta la oferta formativa, conoce a nuestro profesorado y matricúlate en los cursos que te interesen.
-    </p>
+<main id="contenido" class="principal-ancho">
+    <section class="hero" aria-labelledby="titulo-inicio">
+        <div class="contenedor hero-contenido">
+            <div>
+                <h1 id="titulo-inicio">Aprende algo nuevo este trimestre</h1>
+                <p>
+                    Elige entre los cursos que tienen plazas abiertas, mira quién los imparte y matricúlate en un par de clics.
+                </p>
+                <div class="hero-acciones">
+                    <a class="boton boton-primario" href="#cursos-disponibles">Ver cursos disponibles</a>
+                    <% if (!usuario) { %>
+                    <a class="boton boton-secundario" href="/registro">Crear cuenta</a>
+                    <% } else if (usuario.rol === "alumno") { %>
+                    <a class="boton boton-secundario" href="/matriculas">Mis matrículas</a>
+                    <% } else { %>
+                    <a class="boton boton-secundario" href="/admin">Panel de administración</a>
+                    <% } %>
+                </div>
+            </div>
+            <div id="hero-pila" class="hero-pila" aria-hidden="true" hidden></div>
+        </div>
+    </section>
 
-    <div class="acciones-fila">
-        <a class="boton boton-primario" href="/cursos">Ver cursos</a>
-        <% if (!usuario) { %>
-        <a class="boton boton-secundario" href="/registro">Crear cuenta</a>
-        <a class="boton boton-secundario" href="/login">Iniciar sesión</a>
-        <% } else if (usuario.rol === "alumno") { %>
-        <a class="boton boton-secundario" href="/matriculas">Mis matrículas</a>
-        <% } else { %>
-        <a class="boton boton-secundario" href="/admin">Panel de administración</a>
-        <% } %>
-    </div>
+    <section id="cursos-disponibles" class="contenedor seccion-cursos" aria-labelledby="titulo-cursos">
+        <div class="seccion-cabecera">
+            <div>
+                <h2 id="titulo-cursos">Cursos disponibles</h2>
+                <p id="contador-cursos" class="contador" aria-live="polite"></p>
+            </div>
+            <div class="campo">
+                <label for="buscar-inicio">Buscar un curso</label>
+                <input type="search" id="buscar-inicio" placeholder="Nombre o tema">
+            </div>
+        </div>
+        <div id="listado-cursos" class="rejilla-cursos" aria-busy="true"></div>
+        <div class="seccion-pie">
+            <a class="boton boton-secundario" href="/cursos">Filtrar y ordenar todo el catálogo</a>
+        </div>
+    </section>
 </main>
 
 <%- include('partials/pie') %>
