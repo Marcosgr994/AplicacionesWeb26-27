@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+<body>
+<%- include('partials/navbar') %>
+
+<main class="container mt-4" id="contenidoPrincipal">
+    <h1 class="mb-1">Mis matrículas</h1>
+    <p class="text-muted">Consulta y cancela tus matrículas en los cursos.</p>
+
+    <% if (matriculas.length > 0) { %>
+        <div class="table-responsive card">
+            <table class="table table-hover align-middle mb-0">
+                <caption class="visually-hidden">Listado de tus matrículas</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Curso</th>
+                        <th scope="col">Docente</th>
+                        <th scope="col">Aula</th>
+                        <th scope="col">Fechas</th>
+                        <th scope="col">Matrícula</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col"><span class="visually-hidden">Acciones</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% matriculas.forEach(function (m) { %>
+                        <tr>
+                            <th scope="row"><a href="/cursos/<%= m.id_curso %>"><%= m.curso %></a></th>
+                            <td><%= m.docente %></td>
+                            <td><%= m.aula %></td>
+                            <td><%= formatearFecha(m.fecha_inicio) %> - <%= formatearFecha(m.fecha_fin) %></td>
+                            <td><%= formatearFecha(m.fecha_matricula) %></td>
+                            <td>
+                                <% if (m.estado === 'activa') { %><span class="badge bg-success">Activa</span>
+                                <% } else { %><span class="badge bg-secondary">Cancelada</span><% } %>
+                            </td>
+                            <td class="text-end">
+                                <% if (m.estado === 'activa') { %>
+                                    <button type="button" class="btn btn-outline-danger btn-sm btn-cancelar-matricula"
+                                            data-id-matricula="<%= m.id_matricula %>" data-nombre-curso="<%= m.curso %>">Cancelar</button>
+                                <% } else if (m.estado_curso === 'activo') { %>
+                                    <a class="btn btn-outline-primary btn-sm" href="/cursos/<%= m.id_curso %>">Volver a matricularme</a>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <div class="card"><div class="card-body text-center py-5">
+            <p class="mb-3">Todavía no te has matriculado en ningún curso.</p>
+            <a class="btn btn-primary" href="/cursos">Ver cursos disponibles</a>
+        </div></div>
+    <% } %>
+</main>
+
+<%- include('partials/footer', { scripts: ['matriculacion.js'] }) %>

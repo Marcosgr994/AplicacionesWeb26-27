@@ -1,0 +1,96 @@
+<a class="visually-hidden-focusable enlace-salto" href="#contenidoPrincipal">Saltar al contenido</a>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-aw" aria-label="Barra de navegación principal">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">Gestión Formativa</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link<%= ruta === '/' ? ' active' : '' %>" href="/"<%- ruta === '/' ? ' aria-current="page"' : '' %>>Inicio</a></li>
+                <li class="nav-item"><a class="nav-link<%= ruta.startsWith('/cursos') ? ' active' : '' %>" href="/cursos"<%- ruta.startsWith('/cursos') ? ' aria-current="page"' : '' %>>Cursos</a></li>
+                <li class="nav-item"><a class="nav-link<%= ruta === '/docentes' ? ' active' : '' %>" href="/docentes"<%- ruta === '/docentes' ? ' aria-current="page"' : '' %>>Docentes</a></li>
+                <li class="nav-item"><a class="nav-link<%= ruta === '/aulas' ? ' active' : '' %>" href="/aulas"<%- ruta === '/aulas' ? ' aria-current="page"' : '' %>>Aulas</a></li>
+
+                <% if (rol === 'alumno') { %>
+                    <li class="nav-item"><a class="nav-link<%= ruta === '/matriculas' ? ' active' : '' %>" href="/matriculas"<%- ruta === '/matriculas' ? ' aria-current="page"' : '' %>>Mis matrículas</a></li>
+                <% } %>
+
+                <% if (rol === 'admin') { %>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle<%= ruta.startsWith('/admin') ? ' active' : '' %>" href="#" id="menuAdmin" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">Administración</a>
+                        <ul class="dropdown-menu" aria-labelledby="menuAdmin">
+                            <li><a class="dropdown-item" href="/admin">Panel</a></li>
+                            <li><a class="dropdown-item" href="/admin/cursos">Gestión de cursos</a></li>
+                            <li><a class="dropdown-item" href="/admin/matriculas">Matrículas</a></li>
+                            <li><a class="dropdown-item" href="/admin/usuarios">Usuarios</a></li>
+                        </ul>
+                    </li>
+                <% } %>
+            </ul>
+
+            <ul class="navbar-nav align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#modalAccesibilidad">Accesibilidad</a>
+                </li>
+                <% if (rol === 'invitado') { %>
+                    <li class="nav-item"><a class="nav-link<%= ruta === '/login' ? ' active' : '' %>" href="/login">Iniciar sesión</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-warning btn-sm" href="/register">Registrarse</a></li>
+                <% } else { %>
+                    <li class="nav-item"><a class="nav-link<%= ruta === '/perfil' ? ' active' : '' %>" href="/perfil">Perfil</a></li>
+                    <li class="nav-item"><span class="navbar-text px-lg-2 usuario-nav"><%= nombre %></span></li>
+                    <li class="nav-item"><a class="nav-link" href="/logout">Cerrar sesión</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="modal fade" id="modalAccesibilidad" tabindex="-1" aria-labelledby="modalAccesibilidadLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h2 class="modal-title fs-5" id="modalAccesibilidadLabel">Configuración de accesibilidad</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="mb-4">
+                    <label for="fontSizeSelect" class="form-label fw-semibold">Tamaño de fuente</label>
+                    <select id="fontSizeSelect" class="form-select">
+                        <option value="font-normal">Normal</option>
+                        <option value="font-large">Grande</option>
+                        <option value="font-xlarge">Muy grande</option>
+                    </select>
+                    <div class="form-text">Se aplica a toda la interfaz.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="themeSelect" class="form-label fw-semibold">Tema de color</label>
+                    <select id="themeSelect" class="form-select">
+                        <option value="theme-default">Tema por defecto</option>
+                        <option value="theme-dark">Modo oscuro</option>
+                        <option value="theme-high-contrast">Alto contraste</option>
+                        <option value="theme-colorblind">Modo daltonismo</option>
+                    </select>
+                    <div class="form-text">Cambia la paleta de colores de la aplicación.</div>
+                </div>
+
+                <div class="alert alert-info mb-0" role="note">
+                    <strong>Teclado:</strong> usa <kbd>Tab</kbd> para avanzar, <kbd>Shift</kbd> + <kbd>Tab</kbd> para retroceder y
+                    <kbd>Alt</kbd> + <kbd>A</kbd> para abrir esta ventana.
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <span id="accesibilidadStatus" class="text-muted me-auto small" role="status" aria-live="polite"></span>
+                <button type="button" class="btn btn-outline-secondary" id="btnRestablecerAccesibilidad">Restablecer</button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

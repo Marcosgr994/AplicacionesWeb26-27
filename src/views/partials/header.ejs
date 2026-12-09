@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Gestión Formativa</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/styleacs.css">
+
+    <script>
+        (function () {
+            try {
+                var prefs = JSON.parse(localStorage.getItem('aw_accesibilidad')) || {};
+                var raiz = document.documentElement;
+                if (prefs.theme) raiz.classList.add(prefs.theme);
+                if (prefs.fontSize) raiz.classList.add(prefs.fontSize);
+            } catch (e) {
+                console.warn('No se pudieron cargar las preferencias de accesibilidad:', e);
+            }
+        })();
+    </script>
+
+    <script src="/js/jquery-3.7.1.min.js"></script>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+</head>

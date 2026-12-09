@@ -1,0 +1,58 @@
+<%
+    var libres = curso.plazas_libres;
+    var estoyMatriculado = matriculados.indexOf(curso.id_curso) !== -1;
+    var imagen = curso.imagen ? '/' + curso.imagen : '/img/sin-imagen.svg';
+%>
+<div class="col curso-item"
+     data-nombre="<%= (curso.nombre + ' ' + (curso.descripcion || '') + ' ' + curso.docente).toLowerCase() %>"
+     data-libres="<%= libres %>"
+     data-fecha="<%= curso.fecha_inicio %>">
+    <article class="card h-100 tarjeta-curso" aria-labelledby="curso-<%= curso.id_curso %>">
+        <div class="tarjeta-media">
+            <img src="<%= imagen %>" class="card-img-top" alt="" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
+            <% if (curso.estado !== 'activo') { %>
+                <span class="badge bg-secondary insignia-plazas">Inactivo</span>
+            <% } else if (libres === 0) { %>
+                <span class="badge bg-danger insignia-plazas">Completo</span>
+            <% } else if (libres <= 3) { %>
+                <span class="badge bg-warning text-dark insignia-plazas">Últimas <%= libres %> plazas</span>
+            <% } else { %>
+                <span class="badge bg-success insignia-plazas"><%= libres %> plazas libres</span>
+            <% } %>
+        </div>
+
+        <div class="card-body d-flex flex-column">
+            <h2 class="card-title h5" id="curso-<%= curso.id_curso %>"><%= curso.nombre %></h2>
+            <p class="card-text text-muted descripcion-corta"><%= curso.descripcion || 'Sin descripción' %></p>
+
+            <dl class="row small mb-3 mt-auto">
+                <dt class="col-4">Docente</dt><dd class="col-8 mb-1"><%= curso.docente %></dd>
+                <dt class="col-4">Aula</dt><dd class="col-8 mb-1"><%= curso.aula %></dd>
+                <dt class="col-4">Fechas</dt><dd class="col-8 mb-1"><%= formatearFecha(curso.fecha_inicio) %> - <%= formatearFecha(curso.fecha_fin) %></dd>
+                <dt class="col-4">Horario</dt><dd class="col-8 mb-0"><%= curso.horario || 'Por determinar' %></dd>
+            </dl>
+
+            <div class="progress progress-plazas" role="progressbar" aria-label="Plazas ocupadas"
+                 aria-valuenow="<%= curso.matriculados %>" aria-valuemin="0" aria-valuemax="<%= curso.plazas %>">
+                <div class="progress-bar" style="width: <%= Math.min(100, Math.round(curso.matriculados * 100 / curso.plazas)) %>%"></div>
+            </div>
+            <small class="text-muted mt-1"><%= curso.matriculados %> de <%= curso.plazas %> plazas ocupadas</small>
+        </div>
+
+        <div class="card-footer d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-primary btn-sm flex-fill" href="/cursos/<%= curso.id_curso %>">Ver detalle</a>
+            <% if (curso.estado === 'activo') { %>
+                <% if (rol === 'alumno' && estoyMatriculado) { %>
+                    <button type="button" class="btn btn-success btn-sm flex-fill" disabled>Ya estás matriculado</button>
+                <% } else if (rol === 'alumno' && libres > 0) { %>
+                    <button type="button" class="btn btn-primary btn-sm flex-fill btn-matricular"
+                            data-id-curso="<%= curso.id_curso %>" data-nombre-curso="<%= curso.nombre %>">Matricularme</button>
+                <% } else if (rol === 'alumno') { %>
+                    <button type="button" class="btn btn-secondary btn-sm flex-fill" disabled>Sin plazas</button>
+                <% } else if (rol === 'invitado') { %>
+                    <a class="btn btn-primary btn-sm flex-fill" href="/login?siguiente=<%= encodeURIComponent('/cursos/' + curso.id_curso) %>">Inicia sesión para matricularte</a>
+                <% } %>
+            <% } %>
+        </div>
+    </article>
+</div>

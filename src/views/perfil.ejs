@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<body>
+<%- include('partials/navbar') %>
+
+<main class="container mt-4" id="contenidoPrincipal">
+    <h1 class="mb-4">Mi perfil</h1>
+
+    <div class="card perfil-card">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Nombre</dt><dd class="col-sm-8"><%= nombre %></dd>
+                <dt class="col-sm-4">Correo electrónico</dt><dd class="col-sm-8"><%= email %></dd>
+                <dt class="col-sm-4">Rol</dt><dd class="col-sm-8"><%= rol === 'admin' ? 'Administrador' : 'Alumno' %></dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex flex-wrap gap-2">
+        <% if (rol === 'alumno') { %>
+            <a class="btn btn-primary" href="/matriculas">Ver mis matrículas</a>
+        <% } else { %>
+            <a class="btn btn-primary" href="/admin">Ir al panel de administración</a>
+        <% } %>
+        <a class="btn btn-outline-secondary" href="/logout">Cerrar sesión</a>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

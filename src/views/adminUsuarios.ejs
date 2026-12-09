@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+<body>
+<%- include('partials/navbar') %>
+
+<main class="container mt-4" id="contenidoPrincipal">
+    <h1 class="mb-1">Usuarios registrados</h1>
+    <p class="text-muted"><%= usuarios.length %> usuarios en la plataforma.</p>
+
+    <div class="table-responsive card">
+        <table class="table table-hover align-middle mb-0">
+            <caption class="visually-hidden">Listado de usuarios</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Correo electrónico</th>
+                    <th scope="col">Rol</th>
+                    <th scope="col">Registro</th>
+                    <th scope="col">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% usuarios.forEach(function (u) { %>
+                    <tr>
+                        <th scope="row"><%= u.nombre %></th>
+                        <td><%= u.email %></td>
+                        <td><%= u.rol === 'admin' ? 'Administrador' : 'Alumno' %></td>
+                        <td><%= formatearFecha(u.fecha_registro) %></td>
+                        <td>
+                            <% if (u.activo) { %><span class="badge bg-success">Activo</span>
+                            <% } else { %><span class="badge bg-secondary">Inactivo</span><% } %>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

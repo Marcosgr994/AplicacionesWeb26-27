@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+<body>
+<%- include('partials/navbar') %>
+
+<header class="hero-aw">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold">Aprende algo nuevo este trimestre</h1>
+                <p class="lead">Elige entre los cursos que tienen plazas abiertas, mira quién los imparte y matricúlate en un par de clics.</p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a class="btn btn-warning btn-lg" href="#cursosDisponibles">Ver cursos disponibles</a>
+                    <% if (rol === 'invitado') { %>
+                        <a class="btn btn-outline-light btn-lg" href="/register">Crear cuenta</a>
+                    <% } else if (rol === 'alumno') { %>
+                        <a class="btn btn-outline-light btn-lg" href="/matriculas">Mis matrículas</a>
+                    <% } else { %>
+                        <a class="btn btn-outline-light btn-lg" href="/admin">Panel de administración</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container mt-5" id="contenidoPrincipal">
+    <section id="cursosDisponibles" aria-labelledby="tituloCursos">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <h2 id="tituloCursos" class="mb-1">Cursos disponibles</h2>
+                <p class="text-muted mb-0" id="contadorCursos" aria-live="polite"><%= cursos.length %> <%= cursos.length === 1 ? 'curso disponible' : 'cursos disponibles' %></p>
+            </div>
+            <div class="buscador">
+                <label for="buscarCurso" class="form-label mb-1">Buscar un curso</label>
+                <input type="search" class="form-control" id="buscarCurso" placeholder="Nombre, tema o docente">
+            </div>
+        </div>
+
+        <% if (cursos.length > 0) { %>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4" id="listadoCursos">
+                <% cursos.forEach(function (curso) { %>
+                    <%- include('partials/tarjetaCurso', { curso: curso, matriculados: matriculados }) %>
+                <% }); %>
+            </div>
+            <p class="text-center text-muted my-5 d-none" id="sinResultados">Ningún curso coincide con tu búsqueda.</p>
+        <% } else { %>
+            <p class="text-center text-muted my-5">Todavía no hay cursos disponibles.</p>
+        <% } %>
+
+        <div class="text-center mt-4">
+            <a class="btn btn-outline-primary" href="/cursos">Filtrar y ordenar todo el catálogo</a>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer', { scripts: ['matriculacion.js', 'cursos.js'] }) %>

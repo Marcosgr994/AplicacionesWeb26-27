@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+<body>
+<%- include('partials/navbar') %>
+
+<main class="container mt-4" id="contenidoPrincipal">
+    <h1 class="mb-1">Aulas</h1>
+    <p class="text-muted">Espacios del centro, su capacidad y los cursos que se imparten en ellos.</p>
+
+    <% if (aulas.length > 0) { %>
+        <div class="table-responsive card">
+            <table class="table table-hover align-middle mb-0">
+                <caption class="visually-hidden">Listado de aulas</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Aula</th>
+                        <th scope="col">Edificio</th>
+                        <th scope="col">Planta</th>
+                        <th scope="col">Capacidad</th>
+                        <th scope="col">Equipamiento</th>
+                        <th scope="col">Cursos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% aulas.forEach(function (aula) { %>
+                        <tr>
+                            <th scope="row"><%= aula.nombre %>
+                                <% if (aula.estado !== 'activa') { %><span class="badge bg-secondary ms-1">Inactiva</span><% } %>
+                            </th>
+                            <td><%= aula.edificio %></td>
+                            <td><%= aula.planta || '-' %></td>
+                            <td><%= aula.capacidad %> personas</td>
+                            <td><%= aula.equipamiento || '-' %></td>
+                            <td>
+                                <% if (aula.cursos.length > 0) { %>
+                                    <% aula.cursos.forEach(function (curso, i) { %><a href="/cursos/<%= curso.id_curso %>"><%= curso.nombre %></a><%= i < aula.cursos.length - 1 ? ', ' : '' %><% }); %>
+                                <% } else { %>
+                                    <span class="text-muted">Sin cursos</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <p class="text-center text-muted my-5">No hay aulas que mostrar.</p>
+    <% } %>
+</main>
+
+<%- include('partials/footer') %>

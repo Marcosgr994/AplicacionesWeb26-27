@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+<body>
+<%- include('partials/navbar') %>
+
+<main class="container mt-4" id="contenidoPrincipal">
+    <h1 class="mb-1">Docentes</h1>
+    <p class="text-muted">Profesorado del centro y cursos que imparte.</p>
+
+    <% if (rol === 'invitado') { %>
+        <p class="small text-muted"><a href="/login?siguiente=%2Fdocentes">Inicia sesión</a> para ver los datos de contacto.</p>
+    <% } %>
+
+    <% if (docentes.length > 0) { %>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            <% docentes.forEach(function (docente) { %>
+                <div class="col">
+                    <article class="card h-100 tarjeta-docente" aria-labelledby="docente-<%= docente.id_docente %>">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <img class="foto-docente" src="<%= docente.foto ? '/' + docente.foto : '/img/sin-foto.svg' %>"
+                                     alt="Foto de <%= docente.nombre %>" onerror="this.onerror=null;this.src='/img/sin-foto.svg'">
+                                <div>
+                                    <h2 class="h5 mb-0" id="docente-<%= docente.id_docente %>"><%= docente.nombre %></h2>
+                                    <span class="text-muted small"><%= docente.especialidad %></span>
+                                    <% if (!docente.activo) { %><span class="badge bg-secondary ms-1">Inactivo</span><% } %>
+                                </div>
+                            </div>
+
+                            <% if (docente.email) { %>
+                                <p class="small mb-3">
+                                    <a href="mailto:<%= docente.email %>"><%= docente.email %></a>
+                                    <% if (docente.telefono) { %><br><%= docente.telefono %><% } %>
+                                </p>
+                            <% } %>
+
+                            <h3 class="h6">Cursos</h3>
+                            <% if (docente.cursos.length > 0) { %>
+                                <ul class="list-unstyled mb-0">
+                                    <% docente.cursos.forEach(function (curso) { %>
+                                        <li><a href="/cursos/<%= curso.id_curso %>"><%= curso.nombre %></a></li>
+                                    <% }); %>
+                                </ul>
+                            <% } else { %>
+                                <p class="text-muted mb-0">Sin cursos asignados</p>
+                            <% } %>
+                        </div>
+                    </article>
+                </div>
+            <% }); %>
+        </div>
+    <% } else { %>
+        <p class="text-center text-muted my-5">No hay docentes que mostrar.</p>
+    <% } %>
+</main>
+
+<%- include('partials/footer') %>

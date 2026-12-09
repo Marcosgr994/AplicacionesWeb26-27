@@ -1,0 +1,31 @@
+<footer class="pie-aw mt-5 py-4">
+    <div class="container text-center">
+        <p class="mb-0">2026 Proyecto AW - Desarrollado por Marcos Gago Rivas y Andrea Díaz Soler</p>
+    </div>
+</footer>
+
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" id="contenedorToasts" aria-live="polite" aria-atomic="true"></div>
+
+<div class="modal fade" id="modalConfirmar" tabindex="-1" aria-labelledby="modalConfirmarLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="modalConfirmarLabel">Confirmar</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body" id="modalConfirmarTexto"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Volver</button>
+                <button type="button" class="btn btn-danger" id="modalConfirmarAceptar">Aceptar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/comun.js"></script>
+<script src="/js/accesibilidad.js"></script>
+<% (locals.scripts || []).forEach(function (archivo) { %>
+<script src="/js/<%= archivo %>"></script>
+<% }); %>
+</body>
+</html>

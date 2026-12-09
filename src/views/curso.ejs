@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+<body>
+<%- include('partials/navbar') %>
+
+<main class="container mt-4" id="contenidoPrincipal">
+    <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/cursos">Cursos</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><%= curso.nombre %></li>
+        </ol>
+    </nav>
+
+    <%
+        var libres = curso.plazas_libres;
+        var estoyMatriculado = matriculados.indexOf(curso.id_curso) !== -1;
+        var imagen = curso.imagen ? '/' + curso.imagen : '/img/sin-imagen.svg';
+    %>
+
+    <article class="card overflow-hidden">
+        <div class="row g-0">
+            <div class="col-lg-6">
+                <img src="<%= imagen %>" class="detalle-imagen" alt="Imagen del curso <%= curso.nombre %>"
+                     onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
+            </div>
+            <div class="col-lg-6">
+                <div class="card-body p-4 d-flex flex-column gap-3">
+                    <div>
+                        <% if (curso.estado !== 'activo') { %>
+                            <span class="badge bg-secondary">Inactivo</span>
+                        <% } else if (libres === 0) { %>
+                            <span class="badge bg-danger">Completo</span>
+                        <% } else { %>
+                            <span class="badge bg-success"><%= libres %> plazas libres</span>
+                        <% } %>
+                    </div>
+                    <h1 class="h2 mb-0"><%= curso.nombre %></h1>
+                    <p class="mb-0"><%= curso.descripcion || 'Sin descripción' %></p>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Docente</dt><dd class="col-sm-8"><%= curso.docente %></dd>
+                        <dt class="col-sm-4">Aula</dt><dd class="col-sm-8"><%= curso.aula %></dd>
+                        <dt class="col-sm-4">Fechas</dt><dd class="col-sm-8"><%= formatearFecha(curso.fecha_inicio) %> - <%= formatearFecha(curso.fecha_fin) %></dd>
+                        <dt class="col-sm-4">Horario</dt><dd class="col-sm-8"><%= curso.horario || 'Por determinar' %></dd>
+                        <dt class="col-sm-4">Plazas</dt><dd class="col-sm-8"><%= curso.matriculados %> ocupadas de <%= curso.plazas %></dd>
+                    </dl>
+
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <% if (curso.estado === 'activo') { %>
+                            <% if (rol === 'alumno' && estoyMatriculado) { %>
+                                <button type="button" class="btn btn-success" disabled>Ya estás matriculado</button>
+                            <% } else if (rol === 'alumno' && libres > 0) { %>
+                                <button type="button" class="btn btn-primary btn-matricular"
+                                        data-id-curso="<%= curso.id_curso %>" data-nombre-curso="<%= curso.nombre %>">Matricularme</button>
+                            <% } else if (rol === 'alumno') { %>
+                                <button type="button" class="btn btn-secondary" disabled>Sin plazas</button>
+                            <% } else if (rol === 'invitado') { %>
+                                <a class="btn btn-primary" href="/login?siguiente=<%= encodeURIComponent('/cursos/' + curso.id_curso) %>">Inicia sesión para matricularte</a>
+                            <% } %>
+                        <% } %>
+                        <a class="btn btn-outline-secondary" href="/cursos">Volver al catálogo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </article>
+</main>
+
+<%- include('partials/footer', { scripts: ['matriculacion.js'] }) %>
